@@ -14,7 +14,6 @@ public class EmployeeImpl implements Employee {
     private String jobTitle;
     private String email;
     private Instant contractHireDate;
-
     private Instant contractTerminationDate;
 
     @Override

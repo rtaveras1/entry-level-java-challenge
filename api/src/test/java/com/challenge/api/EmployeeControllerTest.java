@@ -34,14 +34,12 @@ class EmployeeControllerTest {
 
         // Tell the mock service to return empty for this specific UUID
         Mockito.when(employeeService.getByUuid(randomUuid)).thenReturn(Optional.empty());
-
         mockMvc.perform(get("/api/v1/employee/" + randomUuid)).andExpect(status().isNotFound());
     }
 
     @Test
     void createEmployee_ShouldReturnCreated() throws Exception {
         String employeeJson = "{\"firstName\":\"Jane\", \"lastName\":\"Doe\", \"email\":\"jane.doe@example.com\"}";
-
         mockMvc.perform(post("/api/v1/employee")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(employeeJson))
